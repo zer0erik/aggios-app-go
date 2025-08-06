@@ -1,0 +1,25 @@
+# Dockerfile para desenvolvimento com hot reload
+FROM golang:1.24-alpine
+
+# Instalar dependências para desenvolvimento
+RUN apk add --no-cache git curl
+
+# Instalar Air para hot reload
+RUN go install github.com/air-verse/air@latest
+
+WORKDIR /app
+
+# Copiar go mod e sum files
+COPY backend/go.mod backend/go.sum ./
+
+# Download dependencies
+RUN go mod download
+
+# Copiar source code
+COPY backend/ .
+
+# Expor a porta
+EXPOSE 3000
+
+# Comando para executar com hot reload
+CMD ["air", "-c", ".air.toml"]
