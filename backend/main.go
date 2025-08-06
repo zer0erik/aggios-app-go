@@ -27,7 +27,7 @@ func main() {
 	// Rota de API exemplo
 	app.Get("/api/health", func(c *fiber.Ctx) error {
 		return c.JSON(fiber.Map{
-			"status": "ok",
+			"status":  "ok",
 			"message": "Servidor funcionando corretamente",
 		})
 	})
